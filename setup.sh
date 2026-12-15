@@ -24,4 +24,8 @@ gradle.afterProject { p ->
     }
   } catch (Throwable t) {}
 }
+// Skip release lint (crashes on some plugins; not needed for the APK)
+gradle.afterProject { p ->
+  p.tasks.configureEach { t -> if (t.name.startsWith('lintVital')) t.enabled = false }
+}
 GRADLE
